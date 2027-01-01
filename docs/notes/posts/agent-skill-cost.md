@@ -5,11 +5,7 @@ categories: [Agents]
 
 # Know what each agent skill costs you
 
-!!! tip "Note to self"
-
-    Every installed skill costs tokens on every turn. Look at the price.
-
-A skill's name and description go into the agent's context on every turn, whether you use the skill or not. The full text loads only when the agent picks it.
+An installed skill is never free. Its name and description go into the agent's context on every turn, whether you use the skill or not. The full text loads only when the agent picks it.
 
 <!-- more -->
 
@@ -32,4 +28,13 @@ The first number is tokens on every turn. The second is tokens when the skill lo
 
 `skl add` prints the same line for a new skill, so I see the price as I install it. `skl rm` prints how many tokens I got back.
 
-It is a zsh function around [skillshare](https://github.com/runkids/skillshare), which does the measuring: [read the source](https://github.com/xrsl/dotfiles/blob/main/private_dot_config/zsh/functions/skl).
+It is a zsh function around [skillshare](https://github.com/runkids/skillshare), which does the measuring. [Read the source](https://github.com/xrsl/dotfiles/blob/main/private_dot_config/zsh/functions/skl), or ask your agent to get it. (1)
+{ .annotate }
+
+1.  Paste this into your coding agent:
+
+    ```text
+    Read https://raw.githubusercontent.com/xrsl/dotfiles/main/private_dot_config/zsh/functions/skl
+    It is a zsh function that wraps skillshare. Explain what it does and which tools it needs.
+    Then adapt it to my machine and my dotfiles, and show me the result before you install anything.
+    ```

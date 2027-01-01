@@ -108,6 +108,12 @@
   background-color: var(--md-typeset-a-color);
 }
 
+/* Prompts behind a `+` are prose: wrap them instead of scrolling. */
+.md-typeset :is(.md-annotation, .md-tooltip) pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* Headings */
 .md-typeset :is(h1, h2, h3) {
   font-family: var(--tx-serif);
@@ -150,8 +156,8 @@
 
 .tx-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2.5rem;
   align-items: center;
   padding: 2.5rem 0 3.5rem;
 }
@@ -203,22 +209,72 @@
   border-radius: 0.5rem;
   background: #14213d;
   box-shadow: 0 1rem 2.5rem -1rem #14213d80;
-  font-size: 0.65rem;
+  font-size: 0.58rem;
   line-height: 1.75;
   text-align: left;
   color: #e6e8ee;
 }
 
+/* The status line's own ANSI colours. */
 .tx-dim {
   color: #8b96ae;
 }
 
-.tx-ok {
+.tx-cyan {
+  color: #6fc3df;
+}
+
+.tx-green {
   color: #8fd0a4;
 }
 
-.tx-hot {
-  color: #f2a27c;
+.tx-purple {
+  color: #c9a5f0;
+}
+
+.tx-yellow {
+  color: #e8c77a;
+}
+
+.tx-red {
+  color: #f0908c;
+}
+
+.tx-mint {
+  color: #afd7af;
+}
+
+.tx-read {
+  color: #87af87;
+}
+
+.tx-write {
+  color: #87afd7;
+}
+
+/* Wrap a long status line, as a terminal does, but keep the session id whole. */
+.md-typeset .tx-term pre {
+  white-space: pre-wrap;
+}
+
+.tx-id {
+  display: inline-block;
+}
+
+/* Stands in for a Nerd Font icon, which web fonts do not have. */
+.md-typeset .tx-term svg.tx-glyph {
+  width: 1.1em;
+  height: 1em;
+  max-height: none;
+  vertical-align: -0.12em;
+  fill: currentcolor;
+}
+
+/* A caption that holds a `+`: Markdown, so it sits after the figure. */
+.md-typeset .tx-caption {
+  margin: 0.7rem 0 1.5rem;
+  font-size: 0.65rem;
+  text-align: center;
 }
 
 .md-typeset .tx-term figcaption {

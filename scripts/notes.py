@@ -31,7 +31,8 @@ def _parse(path: Path) -> tuple[Note, bool]:
     # ponytail: flat `key: value` front matter only; use a YAML parser if notes need nesting
     meta = dict(re.findall(r"^(\w+):\s*(.+?)\s*(?:#.*)?$", front[1], re.M)) if front else {}
     body = text[front.end() :] if front else text
-    body = re.sub(r"^```.*?^```", "", body, flags=re.S | re.M)
+    body = re.sub(r"^ *```.*?^ *```", "", body, flags=re.S | re.M)
+    body = re.sub(r"<pre>.*?</pre>", "", body, flags=re.S)
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     title = re.search(r"^# (.+)$", body, re.M)
     prose = re.sub(r"^# .+$", "", body, count=1, flags=re.M)

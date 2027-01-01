@@ -28,6 +28,15 @@ class NotesTest(unittest.TestCase):
         self.write("hidden", extra="draft: true # wip\n")
         self.assertEqual(notes.load(self.posts), [])
 
+    def test_html_terminal_does_not_count(self):
+        self.write("code", body="\n<pre>" + "x " * 300 + "</pre>\n")
+        self.assertEqual(notes.problems(notes.load(self.posts)), [])
+
+    def test_indented_code_does_not_count(self):
+        prompt = "x " * 300
+        self.write("code", body=f"\n1.  Paste:\n\n    ```text\n    {prompt}\n    ```\n")
+        self.assertEqual(notes.problems(notes.load(self.posts)), [])
+
     def test_order(self):
         self.write("c")
         self.write("b")

@@ -1,13 +1,16 @@
 [project]
-site_name = "Resul"
-site_description = "Notes to self on AI agents, developer tools and the terminal."
+site_name = "Bits by Resul"
+site_description = "Short notes on AI agents, developer tools and the terminal."
 site_author = "Resul Al"
 site_url = "https://xrsl.github.io/"
 copyright = "Copyright &copy; 2026-2027 Resul Al"
 nav = [
   { "Home" = "index.md" },
-  { "Notes to self" = "notes/index.md" },
-  { "My setup" = "setup.md" },
+  { "Notes" = "notes/index.md" },
+  { "Tools" = [
+    { "Overview" = "tools/index.md" },
+    { "Rex" = "tools/rex.md" },
+  ] },
 ]
 extra_css = ["stylesheets/extra.css"]
 

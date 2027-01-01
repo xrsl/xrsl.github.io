@@ -8,6 +8,7 @@ ignorePaths = [
   ".github/",
   ".claude/",
   "site/",
+  "docs/assets/",
 ]
 words = [
   "headerlink",

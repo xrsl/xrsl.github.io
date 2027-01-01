@@ -1,6 +1,6 @@
 # xrsl.github.io
 
-My personal site: notes to self on AI agents, developer tools and the terminal.
+My personal site: short notes on AI agents, developer tools and the terminal.
 Built with [Zensical](https://zensical.org) and deployed to <https://xrsl.github.io> on every push to `main`.
 
 ```sh

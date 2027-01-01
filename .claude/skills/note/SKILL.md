@@ -29,10 +29,6 @@ draft: true
 
 # Title that states the benefit
 
-!!! tip "Note to self"
-
-    The one thing to remember, in one sentence that makes sense on its own.
-
 The problem, in one or two sentences.
 
 <!-- more -->
@@ -41,7 +37,8 @@ What he does about it, real output, and a link to the source.
 ```
 
 - **Length:** 100 to 200 words, not counting code blocks. One trick per note.
-- **Box:** always start with the "Note to self" box. It is the part people share. Add at most one more box, `warning` for a trap or `info` for background.
+- **Boxes:** none by default. Add one only when the reader would lose something by missing it, such as a `warning` for a trap that costs data or time. Never use a box to repeat what the text says, and never open with one.
+- **Source:** when the note links to a script, offer a prompt with it, behind a `+`. Copy the form at the end of `docs/notes/posts/mise-without-leftovers.md`: "[Read the source](…), or ask your agent to get it. (1)", with the prompt as annotation 1.
 - **Links:** link every tool to its home page the first time, and put the link on its name, not on "here".
 - **Category:** exactly one, `Agents` or `Terminal`. Propose a new one only if neither fits.
 - **Output:** run the command and paste what it prints. Never invent output. Say so if you shortened it or used sample numbers.
