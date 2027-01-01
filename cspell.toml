@@ -10,6 +10,7 @@ ignorePaths = [
   "site/",
 ]
 words = [
+  "headerlink",
   # Tools & Libraries (with case variants)
   "zensical",
   "Zensical",
@@ -64,4 +65,17 @@ words = [
   # German city spellings
   "Munchen",
   "München",
+  # Notes and setup
+  "Atuin",
+  "chezmoi",
+  "ghub",
+  "herdr",
+  "hostnames",
+  "prek",
+  "skillshare",
+  "viddy",
+  "Worktrunk",
+  "browsable",
+  "colour",
+  "Colours",
 ]

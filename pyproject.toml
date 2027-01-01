@@ -1,11 +1,11 @@
 [project]
 name = "personal-site"
 version = "0.1.0"
-description = "Personal site built with MkDocs"
+description = "Personal site built with Zensical"
 readme = "README.md"
 requires-python = "==3.12.*"
 dependencies = [
-  "zensical>=0.0.15",
+  "zensical>=0.1.8",
 ]
 
 [tool.uv]

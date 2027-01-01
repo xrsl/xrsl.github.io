@@ -1,0 +1,307 @@
+/* Paper, navy ink and one warm accent. Zensical passes the palette name "ink"
+   straight through to the data-md-color-* attributes, so this file defines it. */
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&display=swap");
+
+:root {
+  --tx-serif: "Source Serif 4", Georgia, serif;
+}
+
+[data-md-color-primary="ink"] {
+  --tx-ink: #14213d;
+  --tx-line: #14213d1f;
+  --tx-card: #f4f3ee;
+  --tx-button-fg: #fff;
+  --md-default-bg-color: #fcfcfa;
+  --md-primary-fg-color: #fcfcfa; /* the header */
+  --md-primary-fg-color--light: #f4f3ee;
+  --md-primary-fg-color--dark: #14213d;
+  --md-primary-bg-color: #14213d; /* text on the header */
+  --md-primary-bg-color--light: #14213db3;
+  --md-typeset-a-color: #b0431b;
+  --md-footer-bg-color: #f4f3ee;
+  --md-footer-bg-color--dark: #f4f3ee;
+  --md-footer-fg-color: #14213d;
+  --md-footer-fg-color--light: #14213dcc;
+  --md-footer-fg-color--lighter: #14213da6;
+}
+
+[data-md-color-accent="ink"] {
+  --md-accent-fg-color: #8a3212;
+  --md-accent-fg-color--transparent: #b0431b1a;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="ink"] {
+  --tx-ink: #eceae4;
+  --tx-line: #eceae424;
+  --tx-card: #1a2132;
+  --tx-button-fg: #111725;
+  --md-default-bg-color: #111725;
+  --md-primary-fg-color: #111725;
+  --md-primary-fg-color--light: #1a2132;
+  --md-primary-fg-color--dark: #eceae4;
+  --md-primary-bg-color: #eceae4;
+  --md-primary-bg-color--light: #eceae4b3;
+  --md-typeset-a-color: #f2a27c;
+  --md-code-bg-color: #1a2132;
+  --md-footer-bg-color: #1a2132;
+  --md-footer-bg-color--dark: #1a2132;
+  --md-footer-fg-color: #eceae4;
+  --md-footer-fg-color--light: #eceae4cc;
+  --md-footer-fg-color--lighter: #eceae4a6;
+  --md-accent-fg-color: #f8c4aa;
+  --md-accent-fg-color--transparent: #f2a27c1a;
+}
+
+/* Header: part of the page, with a thin line instead of a block of colour. */
+.md-header,
+.md-header--shadow {
+  border-bottom: 1px solid var(--tx-line);
+  box-shadow: none;
+}
+
+.md-tabs {
+  border: 0;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--md-typeset-a-color);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45rem;
+}
+
+/* The tabs sit inside the sticky header, so on desktop they share its row. */
+@media screen and (min-width: 76.25em) {
+  .md-header .md-tabs {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: auto;
+    transform: translateX(-50%);
+  }
+
+  .md-header .md-tabs__link {
+    margin-top: 0.75rem;
+  }
+}
+
+.md-search__button {
+  background-color: var(--tx-card);
+}
+
+/* Without repo_url the theme keeps an empty slot for it, right of the search. */
+.md-header__source:not(:has(*)) {
+  display: none;
+}
+
+/* The "Note to self" box, in the site's accent. */
+.md-typeset .admonition.tip {
+  border-color: var(--md-typeset-a-color);
+}
+
+.md-typeset .tip > .admonition-title {
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+.md-typeset .tip > .admonition-title::before {
+  background-color: var(--md-typeset-a-color);
+}
+
+/* Headings */
+.md-typeset :is(h1, h2, h3) {
+  font-family: var(--tx-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--tx-ink);
+}
+
+/* Note titles in the index are links; keep them ink until hovered. */
+.md-typeset h2 a:not(:hover) {
+  color: inherit;
+}
+
+.md-typeset .md-button {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--tx-line);
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--tx-ink);
+}
+
+.md-typeset .md-button:is(:hover, :focus-visible) {
+  border-color: var(--tx-ink);
+  background-color: transparent;
+  color: var(--tx-ink);
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button--primary:is(:hover, :focus-visible) {
+  border-color: var(--tx-ink);
+  background-color: var(--tx-ink);
+  color: var(--tx-button-fg);
+}
+
+/* Homepage. `.tx-hero` exists only on docs/index.md. */
+.md-content:has(.tx-hero) .headerlink {
+  display: none;
+}
+
+.tx-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.md-typeset .tx-eyebrow {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset .tx-hero h1 {
+  margin: 0.4rem 0 1rem;
+  font-size: 3.2rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tx-hero__text > p:not(.tx-eyebrow) {
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.md-typeset .tx-hero .md-button {
+  margin: 0.5rem 0.4rem 0 0;
+}
+
+/* In the sans font "Al" reads as "AI". */
+.tx-name {
+  font-family: var(--tx-serif);
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+/* The terminal stays dark in both modes. */
+.md-typeset .tx-term {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.md-typeset .tx-term pre {
+  margin: 0;
+  padding: 1.2rem 1.3rem;
+  overflow-x: auto;
+  border: 1px solid #ffffff1f;
+  border-radius: 0.5rem;
+  background: #14213d;
+  box-shadow: 0 1rem 2.5rem -1rem #14213d80;
+  font-size: 0.65rem;
+  line-height: 1.75;
+  text-align: left;
+  color: #e6e8ee;
+}
+
+.tx-dim {
+  color: #8b96ae;
+}
+
+.tx-ok {
+  color: #8fd0a4;
+}
+
+.tx-hot {
+  color: #f2a27c;
+}
+
+.md-typeset .tx-term figcaption {
+  max-width: none;
+  margin: 0.7rem 0 0;
+  font-size: 0.65rem;
+  font-style: normal;
+}
+
+.tx-section {
+  padding: 2rem 0;
+  border-top: 1px solid var(--tx-line);
+}
+
+.md-typeset .tx-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+}
+
+/* One row per note: title left, category right. */
+[dir] .md-typeset .tx-notes ul {
+  margin-inline: 0;
+  margin-block: 0;
+  list-style: none;
+}
+
+[dir] .md-typeset .tx-notes li {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-inline: 0;
+  margin-block: 0;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--tx-line);
+}
+
+.md-typeset .tx-notes li a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tx-ink);
+}
+
+.md-typeset .tx-notes li a:hover {
+  color: var(--md-typeset-a-color);
+}
+
+.tx-notes li span {
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.tx-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.tx-cards > div {
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--tx-line);
+  border-radius: 0.5rem;
+  background: var(--tx-card);
+}
+
+.md-typeset .tx-cards h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.md-typeset .tx-cards p {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+}
+
+@media screen and (max-width: 59.9375em) {
+  .tx-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1rem 0 2.5rem;
+  }
+
+  .md-typeset .tx-hero h1 {
+    font-size: 2.6rem;
+  }
+}

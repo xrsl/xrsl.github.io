@@ -1,20 +1,12 @@
-# Justfile for CV build system
-# Use `just --list` to see all available commands
+# Recipes live in .just/<module>.just; the root holds what spans modules, plus aliases.
+import '.just/shared.just'
 
-# Default recipe (shows help)
-default:
-    @just --list
+set default-list
 
-serve:
-    uv run zensical serve
+# the site: serve (bare `just docs`), build, latest, ready
+mod docs '.just/docs.just'
+# every check: hooks, spelling, secrets, tests, build
+mod ci '.just/ci.just'
 
-build:
-    uv run zensical build
-
-spell:
-    cspell . --config cspell.toml
-
-prek:
-    prek run --all-files
-
-ci: prek spell
+alias prek := ci::prek
+alias t := ci::test
